@@ -20,4 +20,8 @@ public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
     // user1이거나 user2인 채팅방 모두 포함해야 해서 OR 조건 + ORDER BY 필요
     @Query("SELECT c FROM ChatRoom c WHERE c.user1 = :user OR c.user2 = :user ORDER BY c.updatedAt DESC")
     List<ChatRoom> findAllByUser(@Param("user") User user);
+
+    // 이 유저가 이 채팅방의 참여자인지 확인 (채팅 구독 권한 검사용)
+    @Query("SELECT COUNT(c) > 0 FROM ChatRoom c WHERE c.chatRoomId = :chatRoomId AND (c.user1.userId = :userId OR c.user2.userId = :userId)")
+    boolean existsByIdAndParticipant(@Param("chatRoomId") Long chatRoomId, @Param("userId") Long userId);
 }

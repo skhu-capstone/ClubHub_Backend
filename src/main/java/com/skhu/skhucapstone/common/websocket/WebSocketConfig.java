@@ -1,5 +1,6 @@
 package com.skhu.skhucapstone.common.websocket;
 
+import com.skhu.skhucapstone.common.security.AllowedOrigins;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.ChannelRegistration;
@@ -26,7 +27,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")
-                .setAllowedOriginPatterns("*")
+                // "*"로 두면 아무 사이트에서나 우리 채팅 서버에 연결할 수 있다.
+                // REST API와 같은 목록만 허용한다.
+                .setAllowedOrigins(AllowedOrigins.LIST.toArray(String[]::new))
                 .withSockJS();
     }
 
