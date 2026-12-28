@@ -109,6 +109,8 @@ jobs:
             # 로그 파일은 20MB씩 최대 5개까지만 남긴다. 제한이 없으면 디스크가 찰 때까지 쌓인다.
             # SQL 로그는 운영에서 끈다. 요청마다 쿼리가 여러 줄로 찍혀 로그 대부분을 차지한다.
             # 필요할 때는 SPRING_JPA_SHOWSQL=true로 바꿔 다시 켤 수 있다.
+            # Swagger는 운영에서 끈다. 열어 두면 누구나 API 전체 목록과 요청 형식을 볼 수 있다.
+            # 로컬 개발 환경에서는 그대로 열린다.
             sudo docker run -d \
               --name "$NAME" \
               -p 127.0.0.1:${PORT}:${PORT} \
@@ -117,6 +119,8 @@ jobs:
               -e TZ="$TZ" \
               -e SPRING_PROFILES_ACTIVE=prod \
               -e SPRING_JPA_SHOWSQL=false \
+              -e SPRINGDOC_API_DOCS_ENABLED=false \
+              -e SPRINGDOC_SWAGGER_UI_ENABLED=false \
               -v /app/uploads:/app/uploads \
               --restart unless-stopped \
               "$IMAGE"
